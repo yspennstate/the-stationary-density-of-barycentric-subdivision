@@ -8,4 +8,4 @@ Choose one of the six children of a triangle uniformly at each barycentric subdi
 
 Paper: [the-stationary-density-of-barycentric-subdivision.pdf](the-stationary-density-of-barycentric-subdivision.pdf)
 
-DOI: [10.5281/zenodo.25176837](https://doi.org/10.5281/zenodo.25176837)
+DOI: [10.5281/zenodo.25176836](https://doi.org/10.5281/zenodo.25176836)
