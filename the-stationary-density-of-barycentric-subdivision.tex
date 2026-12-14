@@ -1,0 +1,692 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.07in,top=1.05in,bottom=1.03in,headheight=15pt,headsep=19pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,xcolor,tikz,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{163D51}
+\definecolor{sea}{HTML}{16685F}
+\definecolor{sand}{HTML}{F4DBA9}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+pdftitle={The stationary density of barycentric subdivision},
+pdfauthor={Joshua Paik and Yitzchak Shmalo}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Joshua Paik and Yitzchak Shmalo}}
+\fancyhead[R]{\small\color{ink}Barycentric subdivision}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\proj}{\mathbf P^1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\KL}{\mathcal D}
+\newcommand{\ang}{\mathbb R/\pi\mathbb Z}
+\newcommand{\bnd}{\mathcal B}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Hrw}{h_{\rm RW}}
+\newcommand{\secref}[1]{\S\ref{#1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{sea}December 2026}\\[14pt]
+{\LARGE\color{ink}\bfseries The stationary density of barycentric subdivision}\\[12pt]
+{\large Joshua Paik \quad and \quad Yitzchak Shmalo}\\[8pt]
+{\footnotesize Joshua Paik: independent researcher.\\
+Yitzchak Shmalo: Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and
+Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership
+with Axia (BRAG Research Partnership). \texttt{yitzchak.shmalo@mail.huji.ac.il}}
+\end{center}
+\begin{abstract}
+Choose one of the six children of a triangle uniformly at each barycentric subdivision. The triangles flatten, but the relative position of the middle vertex continues to fluctuate. We prove that the limiting law of this position, and the hitting measure of McMullen's marked walk, are equivalent to length. The proof uses the same six symmetries to read information from an integer product and to bound its real stretch. A count of pairs of nearly tangent projective maps then gives fractional Sobolev regularity, also for unequal probabilities. A separate finite calculation with integers gives a density in \(H^{9\cdot10^{-6}}\cap L^{1000}\) for equal probabilities.
+\end{abstract}
+
+\section{The question on the boundary}\label{intro}
+A child of a triangle is specified by a vertex and an edge through it. Its corners are the vertex, the midpoint of the edge and the centroid \(G\). Put the chosen vertex at \(0\), the other endpoint at \(1\), and the remaining vertex at \(z\). Rescaling the child to have its first two corners at \(0,1\) sends
+\[
+            (0,\tfrac12,\tfrac{1+z}{3})\ \longmapsto\
+            (0,1,Bz), \qquad Bz=\frac{2(1+z)}{3}.
+\]
+Changing the marking gives the six permutations \(K\) of \(0,1,\infty\), generated on the boundary \(X=\proj(\R)\) by \(Jx=1-x\) and \(Sx=1/x\).
+Thus each step on \(X\) is \(BA\), with \(A\) chosen uniformly from \(K\).
+\begin{center}
+\begin{tikzpicture}[scale=.84,line cap=round,line join=round]
+\coordinate (P) at (0,0);\coordinate (Q) at (4.5,0);\coordinate (Z) at (1.45,2.6);
+\coordinate (C) at (1.98333,.86667);
+\fill[sand] (P)--(2.25,0)--(C)--cycle;
+\draw[ink!65] (P)--(2.975,1.30) (Q)--(.725,1.30) (Z)--(2.25,0);
+\draw[ink,thick] (P)--(Q)--(Z)--cycle;
+\draw[sea,very thick] (P)--(2.25,0)--(C)--cycle;
+\foreach \u in {P,Q,Z,C} \fill[ink] (\u) circle (1.8pt);
+\fill[sea] (2.25,0) circle (1.8pt);
+\node[below] at (P) {$0$};\node[below] at (Q) {$1$};
+\node[above] at (Z) {$z$};\node[below] at (2.25,0) {$\frac12$};
+\node[right=4pt,above=4pt] at (C) {\small $G$};
+\draw[->,ink,thick] (5.1,1.1)--(6.25,1.1) node[midway,above] {\small $\times\,2$};
+\draw[draw=sea,fill=sand,very thick] (6.9,0)--(11.4,0)--(10.8667,1.7333)--cycle;
+\foreach \u in {(6.9,0),(11.4,0),(10.8667,1.7333)} \fill[ink] \u circle (1.8pt);
+\node[below] at (6.9,0) {$0$};\node[below] at (11.4,0) {$1$};
+\node[above] at (10.8667,1.7333) {$Bz$};
+\end{tikzpicture}
+\end{center}
+\noindent
+McMullen's histogram \cite[Fig.~5 and pp.~8--9]{Mc} suggests that the hitting measure has a density. Diaconis and Miclo \cite[pp.~2--3 and Lemma~12]{DM} ask the same question after the marking is forgotten. To pass between the two pictures, fold \(X\) by \(K\) onto \(I=[0,1/2]\). The representative \(\pi_K(x)\) is the shorter of the two adjacent gaps among the three collinear points, divided by their span, with endpoint values taken by continuity.
+
+\begin{thm}\label{main}
+The uniform walk has a unique stationary law \(\nu\), equivalent to angular length. The stationary law of the flat triangle chain is \((\pi_K)_*\nu\), equivalent to length on \(I\). Both densities belong to \(W^{s,p}\) for some \(s>0,\ p>1\) by an analytic argument alone. With the integer verification in the appendix, both belong to
+\[
+              H^{9\cdot10^{-6}}\ \cap\ W^{3\cdot10^{-9},\,1000}.
+\]
+\end{thm}
+
+\noindent
+Here \(H^s=W^{s,2}\). For \(0<s<1\) we use the difference quotient definition of \(W^{s,p}\), with denominator \(\dist(x,y)^{1+sp}\) in the double integral. Smooth changes of coordinates with nonvanishing derivative preserve these spaces for densities, by change of variables and the Lipschitz bound on the Jacobian.
+
+\subsection*{The role of the probabilities}
+Write \(u_A=1/6\), let \(w=(w_A)_{A\in K}\) be a probability vector, and put
+\[
+       \KL(w)=\sum_A w_A\log(6w_A),\qquad c_0=0.000025.
+\]
+All logarithms are natural, with \(0\log 0=0\).
+
+\begin{thm}\label{bias}
+For \(\KL(w)<c_0\) the stationary law of the maps \(BA\) with weights \(w_A\) is equivalent to length. Its density depends real analytically on \(w\), locally with values in some \(W^{s,p}\), \(s>0,\ p>1\). On a neighborhood of \(u\) the two explicit spaces in Theorem~\ref{main} can be used. Starting from a smooth probability density, the iterates converge exponentially in the indicated norms, locally uniformly in the weights.
+\end{thm}
+
+\noindent
+The last assertion concerns smooth starting laws. Every finite iterate of a point mass is atomic. The result also leaves open whether the stationary density has a continuous representative. In dimension one, a positive order \(s\) alone says little about this question. For example a smooth cutoff of \(|x|^{-1/2}\) near zero belongs to \(W^{s,p}\) when \(s+1/2<1/p\), as one sees by putting \(y=tx\) on \(0<y<x\), yet it is outside \(L^2\). Our improvement to \(L^2\) comes from a second estimate on the transfer operator.
+
+\subsection*{How the proof works}
+The determinant of the subdivision matrix is six. Reduction modulo \(3\) recovers one vertex from a product, leaving only two possible markings. An auxiliary direction chosen uniformly modulo a power of \(2\) distinguishes the two with a calculable bias. The equilateral metric, in turn, sees the three cyclic markings as equally spaced rotations. It gives a much smaller mean stretch than a bound on individual maps would give.
+
+The analytic observation is that two graphs crossing transversely contribute very little to a high frequency band. A tangency of projective maps \(g,h\) is a double fixed point of \(g^{-1}h\). For equal determinant signs it lies on the surface \((\tr g^{-1}h)^2=4\) after normalization. Near that surface one can count integer matrices by fixing their trace and factoring a single integer.
+
+This is a fixed-parameter problem. The dimension formula of Hochman and Solomyak \cite{HS} illustrates why a dimension computation alone would leave it open. Bourgain \cite{Bo} and Lequen \cite{Le} use restricted spectral gaps to construct regular stationary measures. Kittle \cite{Ki} gives an entropy criterion and explicit examples. Here the needed decay is proved directly at a time proportional to the logarithm of the frequency. Theorem~\ref{criterion} isolates the part of the proof that applies to other rational walks. This answers the question for the barycentric example. McMullen's Conjecture~1.7 has broader hypotheses. Section~\ref{inverse} uses a reflection exchanging the two ends of the walk to compute a sharp tail for the distance to a random geodesic.
+
+For the shape chain itself, Kl\"ockner \cite{Kl} proves that the iterated subdivision flattens triangles exponentially fast. The dimension of the limit set of a finitely generated semigroup of projective maps is computed by Christodoulou and Jurga \cite{CJ}, a statement about the attractor rather than about the stationary measure. Semigroups of isometries of the hyperbolic plane generated by M\"obius maps of this kind are studied by Jacques and Short \cite{JS}, and other random subdivision schemes by Volkov \cite{Vo} and by Nguyen and Volkov \cite{NV}.
+
+\section{What the six markings tell us}\label{six}
+Write \(P_w=\sum_A w_A A_*\), \(T_w=P_w B_*\), and omit the subscript for the uniform law. We study \(AB\) in place of \(BA\). Indeed \(B\) conjugates the former walk to the latter. If \(\sigma_w\) is stationary for \(T_w\), then \(\nu_w=B_*\sigma_w\) and \(\sigma_w=P_w\nu_w\). In particular \(\sigma=\sigma_u\) is \(K\)-invariant.
+
+For the uniform walk, the folded transition at \(x\in I\) chooses one of \(\pi_K(BAx)\) with equal probabilities. This is exactly the flat chain, by the vertex and edge construction on p.~1. Any stationary law on the interval lifts by distributing mass uniformly over each orbit, giving a stationary law for \(T\). Conversely folding \(\sigma\) or \(\nu\) gives the same law. Folding a density sums six smooth changes of coordinates on the closed chamber, which preserves the asserted Sobolev regularity.
+
+Use the representatives
+\[
+ J=\begin{pmatrix}-1&1\\0&1\end{pmatrix},\qquad
+ S=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+ B=\begin{pmatrix}2&2\\0&3\end{pmatrix},\qquad b=6^{-1/2}B.
+\]
+For \(W=A_1B\cdots A_nB\), let \(G\) be its primitive integral representative, obtained by dividing by the gcd of the entries, and set \(D=|\det G|\). For real estimates use \(g=6^{-n/2}W\), so \(|\det g|=1\). Representatives may be changed by a sign.
+
+\subsection{Predicting a marking}
+We first work with uniform independent markings. The distinction between the mass of a word and the mass of a projective product matters because different words may coincide.
+
+\begin{lem}\label{arith}
+After removing mass \(O(\e^{-c_0n})\) from the product law, the retained masses \(p_g\) satisfy
+\[
+        D\le \e^{1.336n},\qquad p_g\le\e^{-1.253n}.
+\]
+Writing \(\Hrw=\lim_n H(g)/n\) for the Shannon entropy rate of the projective products, we have
+\[
+        \Hrw\ \ge\ h_0=\log3+\tfrac{13}{6}\log2-\tfrac56\log5
+                     =1.2592329\ldots .
+\]
+\end{lem}
+\begin{proof}
+Modulo \(3\), the kernel of \(B\) is the line \(-1\) and the image is \(\infty\). Every marking fixes \(-1\) over this field and permutes \(0,1,\infty\). Thus each suffix \(W_i=A_iB\cdots A_nB\) has rank one modulo \(3\), with image \(j=A_i\infty\). This identifies the first vertex. There are exactly two possible markings left. Equal projective products of a given length have representatives \(W_i\) equal up to sign, by the determinant, so these data can be read from the projective product.
+
+Choose an independent uniform line \(U\) modulo \(2^{n+2}\) and lift it to a rational line. We give the same \(U\) to the decoder for every candidate word. To reduce a rational line at \(2\), take a vector primitive at \(2\). Set \(Y_i=W_iU\), \(Y_{n+1}=U\). At a node of the decoding tree reduce \(Y_i\) modulo \(2\). If the answer is \(j\), give both markings probability \(1/2\). Otherwise give probability \(4/5\) to the marking taking \(0\) to the answer, and \(1/5\) to the other. Cancel the proposed \(A_i B\) over \(\mathbb Q\), and continue. Impossible branches can be dropped. For each fixed \(U\) and product, the assigned probabilities of all its words sum to at most one.
+
+Here is the useful independence. A uniform line modulo \(2^k\) has charts
+\[
+             [x:1]\quad(x\bmod 2^k),\qquad
+             [1:2z]\quad(z\bmod 2^{k-1}).
+\]
+For \(k\ge2\), \(B\) sends the first chart to \([2(x+1)/3:1]\), uniform in the even branch at level \(k-1\). The second goes to \([1:3z/(1+2z)]\), whose second coordinate is uniform at that level. The fractions have odd denominators and the latter change of variable is bijective. Consequently
+\[
+\begin{array}{c|ccc}
+ BY_{i+1}\pmod 2 &0&1&\infty\\ \hline
+ \text{probability}&2/3&1/6&1/6\\
+ \text{assigned probability of the true marking}&4/5&1/5&1/2
+\end{array}
+\]
+Within each of the three branches the output is uniform. Even after conditioning on the branch, an independent uniform marking restores the uniform law on \emph{all} lines at the new level. Reading from right to left proves inductively that the table entries sampled in successive steps are independent. The three labels are permuted identically modulo \(2\) and on the distinguished triple modulo \(3\).
+
+Let \(\ell_i\) be the negative logarithm of the assigned probability. Its mean is \(\log6-h_0\) and its range has length \(\log4\). Hoeffding's inequality gives
+\[
+ \PP\left\{\sum_i\ell_i>n(\log6-1.253)\right\}
+ \le \exp\left(-\frac{2(h_0-1.253)^2}{(\log4)^2}\,n\right).
+\]
+For fixed \(U\), each retained word uses at least \(\e^{-n(\log6-1.253)}\) of the probability assigned at the root of the decoding tree. Multiplying the resulting count by \(6^{-n}\) and then averaging over \(U\) proves the mass bound. This averaging may retain a fraction of an atom, which is all we need.
+
+For the determinant, follow each coordinate column from the right, dividing out factors of \(2\) as they occur. A primitive vector gains one factor precisely when its current line is \(\infty\bmod 2\), and never gains two. Each fresh marking makes the next test uniform on the three lines. For each column the last \(n-1\) tests are thus independent Bernoulli trials of mean \(1/3\). If both columns gain at least \(n(\log6-1.336)/(2\log2)\) factors, then \(D\le \e^{1.336n}\). The limiting Hoeffding rate for either failure is
+\[
+       2\left(\frac{1.336-\log3-(\log2)/3}{2\log2}\right)^2>0.000041.
+\]
+The cost bound has rate greater than \(0.000040\). Both exceed \(c_0\).
+
+Finally, the same decoding works with any threshold \(h_0-\epsilon\). Conditional on retention of mass \(q_n\to1\), entropy is at least \(n(h_0-\epsilon)+\log q_n\). Concavity gives the unconditional lower bound after multiplication by \(q_n\). Divide by \(n\) and let \(\epsilon\downarrow0\). The entropy rate exists by subadditivity and is invariant under conjugacy.
+\end{proof}
+
+\subsection{Stretch in the equilateral metric}\label{stretch}
+The metric in which the three directions \(0,1,\infty\) are equally spaced is
+\(Q(x,y)=x^2-xy+y^2\). All markings preserve it. Use this metric for vector and operator norms, and write \(m\) for normalized angular length. Let \(v_x=(\cos x,\sin x)\) in an orthonormal frame, \(x\in\ang\).
+
+\begin{lem}\label{real}
+For the uniform walk,
+\[
+ \PP\{\norm g^2>\e^{0.180n}\}\ll\e^{-c_0n},
+ \qquad
+ \sup_{n,\ |v|=1}\E\left(\frac{\norm g}{|gv|}\right)^{1/4}<\infty.
+\]
+The moment bound and exponential contraction in expected projective distance hold uniformly for \(\KL(w)<c_0\). For equal weights the top Lyapunov exponent satisfies \(0<2\chi\le \tfrac13\log(91/54)\).
+\end{lem}
+\begin{proof}
+Identify the plane with \(\mathbb C\) by \(z=x-\omega y\), \(\omega=\e^{i\pi/3}\). Then
+\[
+ Bz=(2+\omega)z-\omega\bar z,\qquad Jz=-\bar z,\qquad
+ \norm b^2=(\sqrt7+1)^2/6<\e^{0.8}.
+\]
+In angular coordinates the average over markings acts on functions by
+\[
+    \frac16\sum_{A\in K} \e^{2ikA\theta}
+        =\mathbf{1}_{3\mid k}\cos(2k\theta).
+\]
+Indeed \(JS\) rotates the projective circle by a third of a turn and \(J\) reflects it. This cancellation explains why the first angular dependence below occurs at frequency six. For a unit vector of angle \(\theta\), multiply the squared stretches of \(b\) over its three cyclic markings. The phases in the cross term run through the cube roots of unity, giving
+\[
+ U(\theta)=\prod_{k=0}^2
+ \frac{8-2\Re\big((2+\omega)\bar\omega\,\e^{2i\theta+2\pi ik/3}\big)}{6}
+ =\frac{344+2\Re\big((2+\omega)^3\e^{6i\theta}\big)}{216}.
+\]
+The other three markings give \(U(-\theta)\). Since \(\Re\big((2+\omega)^3\big)=10\), the arithmetic-geometric mean inequality yields
+\begin{equation}\label{stretchmean}
+ .117<\frac13\log\frac{344-14\sqrt7}{216}
+ \le \E_u\log|bAv|^2
+ \le \frac13\log\frac{364}{216}<.174 .
+\end{equation}
+Read the product from the right. There is one initial \(b\), followed by independent \(bA\)'s and a final isometry. Each logarithmic squared increment is in \([-.8,.8]\). The conditional Hoeffding bound, applied to the images of two orthonormal vectors, proves the norm estimate since \(2(.180-.174)^2/1.6^2>c_0\). The fixed initial step and the factor two from the basis cost only \(O(1)\) in the logarithm. The same bounds with arbitrarily small slack, Borel--Cantelli and the subadditive ergodic theorem give the claim about \(\chi\).
+
+For biased markings, Pinsker's inequality gives \(\sum |w_A-u_A|\le\sqrt{2c_0}\). The lower conditional mean remains above \(.11\). Hoeffding's exponential moment bound therefore gives, uniformly in \(v,w\),
+\[
+     \E_w|bAv|^{-1/2}
+       \le \exp(-.11/4+1.6^2/128)=:\rho<1.
+\]
+For the partial product \(g_k\) through the \(k\)-th copy of \(b\),
+\(\E_w |g_kv|^{-1/2}\ll\rho^k\). Since
+\(\abs{\sin\angle(gv,gv')} \le (|gv|\,|gv'|)^{-1}\) for unit inputs, taking the one-quarter power and using Cauchy--Schwarz proves exponential contraction in mean. Compactness gives existence of a stationary law and this coupling proves uniqueness.
+
+For the ratio estimate let \(v^\perp\) be a perpendicular unit vector. Write
+\(g_k v^\perp=t_k g_kv+z_k\) with \(z_k\perp g_kv\).
+The unit determinant in absolute value gives \(|z_k|=|g_kv|^{-1}\). Applying the next bounded matrix and projecting again gives
+\(\abs{t_{k+1}-t_k}\ll |g_kv|^{-2}\). Thus, with \(g_0=I\),
+\[
+          \frac{\norm g}{|gv|}\ll 1+\sum_{k=0}^n |g_kv|^{-2}.
+\]
+Taking the one-quarter power and summing the geometric series proves the assertion.
+\end{proof}
+
+\paragraph{Why equivalence follows from absolute continuity.}
+The step \(BJS\) has squared trace divided by determinant \(8/3\). It is conjugate to an irrational rotation, since for a rational multiple of \(\pi\) the number \(4\cos^2\theta\) is an algebraic integer. All six weights in Theorem~\ref{bias} are positive by Pinsker's inequality. If \(\nu_w=fm\), stationarity makes \(\{f>0\}\) forward invariant modulo null sets under this step. Its conjugate rotation preserves length, so forward invariance becomes invariance modulo null sets. Ergodicity gives full length, since the set has positive length. The same conclusion survives folding.
+
+\section{A criterion for rational projective walks}\label{criterionsection}
+We separate the analytic argument from the triangle. Let \(T\) average pushforwards for a finite law on \(\mathrm{PGL}_2(\mathbb Q)\) in an arbitrary fixed Euclidean metric. The notation \(g,G,D\) again refers to the normalized real product, its primitive integer representative and \(D=|\det G|\), respectively. The determinant signs may be mixed.
+
+\begin{thm}\label{criterion}
+Suppose the walk has a unique stationary law. Assume that for some \(h,d>0,\ r\ge0\), one can retain a subprobability of the length \(n\) law, of mass \(1-O(\e^{-cn})\) for some \(c>0\), satisfying
+\[
+      \max_g p_g\le \e^{-hn},\qquad D\le \e^{dn},\qquad
+      \norm g^2\le \e^{rn}.
+\]
+Assume also that \(\sup_{n,\,|v|=1}\E(\norm g/|gv|)^\alpha<\infty\) for some \(\alpha>0\). If
+\begin{equation}\label{threshold}
+                         h>\tfrac45d+r ,
+\end{equation}
+the stationary law has a \(W^{s,p}\) density for some \(s>0,\ p>1\).
+\end{thm}
+
+The quantities in this criterion have different roles. Entropy bounds the weight of a single product. The primitive determinant controls how many rational maps can imitate a given real motion. The stretch controls the change of scale on the circle. In the triangle case the inequality already holds with \(1.253>\tfrac45(1.336)+.180=1.2488\).
+
+We prove the criterion in three steps. First we count pairs near the parabolic surface. Next we show why precisely these pairs survive the Fourier estimate. Finally we add over all pairs. We keep track of the error rates for the stronger conclusion of Theorem~\ref{main}.
+
+\subsection{Counting near a repeated eigenvalue}
+\begin{lem}\label{count}
+Let \(G,H\) be integral matrices of the same fixed signed determinant of magnitude \(D\), with \(\norm G,\norm H\le 2\sqrt D\,R\), \(R\ge1\). Write \(k=G^{-1}H\) and \(\beta(k)=\min_{\pm}\norm{k\mp I}\). For \(a,u>0\) the number of ordered pairs with
+\[
+       0<\beta(k)\le a,\qquad \min_\pm|\tr k\mp2|\le u
+\]
+is, for each \(\eta>0\), at most
+\[
+                 C_\eta\big(D(1+a)\big)^\eta DR^2a(1+Du).
+\]
+\end{lem}
+\begin{proof}
+Write \(k=M/q\) in lowest terms. Then \(q\mid D\), \(\det M=q^2\), and \(M\) is primitive since any common prime factor would divide \(q\). In the integral frame \(M\) lies entrywise within \(O(qa)\) of one of \(\pm qI\), so \(qa\gg1\). The trace has \(O(1+qu)\) choices. Fix one. There are \(O(qa)\) choices for the first diagonal entry, the other is determined, and
+\[
+                   M_{12}M_{21}=M_{11}M_{22}-q^2 .
+\]
+For a nonzero right side the divisor bound costs at most \(O_\epsilon((D(1+a))^\epsilon)\) choices. For zero, the first diagonal entry satisfies a fixed quadratic and one off-diagonal entry is free, again giving \(O(qa)\) possibilities in total.
+
+For each such \(M\), the rows of \(G\) lie in
+\(\Lambda=\{v\in\Z^2:vM\equiv0\bmod q\}\).
+Its index is \(q\) by Smith normal form, since the elementary divisors of \(M\) are \(1,q^2\). Write a longer row as \(\ell v\), with \(v\) primitive in \(\Lambda\), \(\ell>0\). Necessarily \(\ell\mid D/q\). Both rows have ordinary Euclidean length at most \(T_0=C\sqrt D\,R\).
+Distinct unoriented lines of vectors \(v\) of length at most \(T_0/\ell\) are separated in angle by at least \(q\ell^2/T_0^2\), by the determinant bound. Each line contributes at most two primitive vectors. Once the longer row and its position are fixed, the other rows of the prescribed determinant differ by multiples of \(v\), giving at most \(2\ell+1\) choices. For this \(\ell\) the count is
+\[
+       O\left(\ell+\frac{T_0^2}{q\ell}\right)=O(DR^2/q).
+\]
+Multiply by the preceding count for \(M\), and sum over \(\ell\mid D/q\) and \(q\mid D\). The divisor bound with sufficiently small exponents absorbs both sums.
+\end{proof}
+
+\subsection{Why tangencies survive}\label{pairsection}
+For a smooth multiplier \(\psi\) supported on \(1/2\le |t|\le2\), let \(P_N\) multiply the \(k\)-th Fourier coefficient by \(\psi(k/N)\) in the basis \(\e^{2ikx}\), \(dm=dx/\pi\). The kernel of any smooth compactly supported symbol at scale \(N\) satisfies
+\begin{equation}\label{kernel}
+       \left|\sum_k\psi(k/N)\e^{2ikx}\right|
+       \ll_M N(1+N\dist(x,\pi\Z))^{-M}.
+\end{equation}
+This follows by taking \(M\) finite differences of the coefficients. In particular the kernel has bounded \(L^1\) norm.
+
+Put \(n=\lfloor\log N/\tau\rfloor\), with \(\tau>r\). Group products of the same determinant sign and size \(R\le\norm g<2R\), where \(R\le\e^{rn/2}\). Define
+\[
+   L=N/R^2,\qquad w_0=\e^{\epsilon n},\qquad
+   a_g(x)=\xi\big(w_0^2|gv_x|^2/R^2\big).
+\]
+Here \(0<6\epsilon<\tau-r\), and \(\xi\) is smooth between zero and one, zero on \((-\infty,1]\) and one on \([2,\infty)\). The cutoff removes inputs close to the contracting line. 
+
+\begin{lem}\label{pair}
+For distinct projective maps in one group, write \(k_0=g^{-1}h'\), \(\beta=\beta(k_0)\), and let \(F(x)=gx-h'x\) in angular lifts. Up to \(O_A(N^{-A})\) for every fixed \(A>0\), the absolute value of
+\[
+       I(g,h')=\sum_k|\psi(k/N)|^2
+                     \int a_g a_{h'}\,\e^{2ikF(x)}\dd m(x)
+\]
+is bounded by \(CN\sqrt{w_0/(\beta L)}\) when
+\begin{equation}\label{near}
+       \beta\le Cw_0,\qquad
+       \min_\pm|\tr k_0\mp2|\le Cw_0^6/L ,
+\end{equation}
+and by zero otherwise.
+\end{lem}
+
+\begin{proof}
+\emph{A crossing must be nearly tangent.}
+Write \(s_R=R^{-2}\). We claim that, at the cost of the stated error, it suffices to consider
+\begin{equation}\label{two}
+     \dist(F,\pi\Z)\le w_0/N,\qquad
+     |F'|\le 2U,\qquad U=s_R w_0^3/\sqrt L .
+\end{equation}
+The angular derivative is \((gx)'=\det(g)/|gv_x|^2\). On the cutoff support, differentiation gives
+\[
+    \abs{(F')^{(j)}}\ll_j s_R w_0^{2j+2},\qquad
+    \abs{(a_ga_{h'})^{(j)}}\ll_j w_0^{2j}.
+\]
+Use \(\xi(|F'|/U)\) to select the large derivative part. Put \(V=s_Rw_0^4/U\ge w_0^2\). For \(j\ge1\), \(\abs{(F')^{(j)}}/U\ll_j V^j\), since \(U\le s_R\). Thus the new amplitude has derivatives \(O_j(V^j)\), and \(1/F'\) on its support has derivatives \(O_j(U^{-1}V^j)\). Integrating by parts \(m_0\) times at \(|k|\asymp N\) gives \(O_{m_0}((V/(NU))^{m_0})=O_{m_0}(w_0^{-2m_0})\). The phase exponential and amplitudes are periodic. Choose \(m_0\) large enough to sum over \(k\). On the remaining part sum in \(k\) first and apply \eqref{kernel} to \(|\psi|^2\), proving the claim.
+
+\emph{A near tangency forces the trace.}
+In the moving orthonormal basis \((v_x,v'_x)\) write \(k_0=\left(\begin{smallmatrix}a&b'\\c&d'\end{smallmatrix}\right)\). The first condition in \eqref{two} implies
+\begin{equation}\label{cross}
+   |c|=|\det(v_x,k_0v_x)|=|gv_x|\,|h'v_x|\,|\sin F|
+                \le 4w_0/L .
+\end{equation}
+The second, using equal signs, gives
+\(\big||h'v_x|^2/|gv_x|^2-1\big|\le 8UR^2\).
+Since \(h'v_x=agv_x+cgv'_x\) and \(|gv'_x|/|gv_x|\le2w_0\), we obtain
+\(\big||a|-1\big|\ll w_0^3/\sqrt L\).
+Project \(h'v'_x=t h'v_x+z\) orthogonally. Then \(|t|\le2w_0\) and \(|z|=1/|h'v_x|\le w_0/R\). Applying \(g^{-1}\) gives \(|b'|+|d'|\ll w_0\). Now \(\det k_0=1\), so for \(\sigma=\operatorname{sign}a\),
+\[
+              \tr k_0-2\sigma=\frac{(a-\sigma)^2+b'c}{a}.
+\]
+This proves \eqref{near}.
+
+\emph{A double zero costs a square root.}
+Write \(k_0=\lambda I+Z\) with \(\tr Z=0\). Since \(\lambda^2+\det Z=1\), one has \(\min_\pm|\lambda\mp1|\le\sqrt{|\det Z|}\le\norm Z\), so \(\norm Z\ge\beta/2\). The function \(\det(v_x,k_0v_x)\) is \(u+v\cos2x+t\sin2x\) with \(|u|+|v|+|t|\gg\beta\). Indeed the linear map from traceless matrices to these coefficients has trivial kernel. Its sublevel set at height \(b_0>0\) has length \(O(\sqrt{b_0/\beta})\). Either the constant term dominates or, after translation, this is the bound for the preimage of an interval under cosine, including its extrema. Apply this to \eqref{cross} and bound the summed kernel by \(O(N)\).
+\end{proof}
+
+\subsection{The frequency estimate}\label{band}
+Set
+\[
+       b(\tau)=\max\{d+3r/2+\tau/2,\ 2d+5r/2-\tau/2\}.
+\]
+Choose \(r<\tau<h\) with \(b(\tau)<2h\). To see that this is possible, first try \(\tau=\min(h,d+r)\). If \(h\le d+r\), the second term is the larger and the desired inequality is exactly \eqref{threshold}. Otherwise both terms are \(3d/2+2r<2h\). Decrease \(\tau\) slightly if needed.
+
+Let \(S_n f=\sum_g p_g g_*(a_g f m)\), identifying measures with densities, with the cutoff chosen in each dyadic size group. Write \(T^n=S_n+E_n\). Both operators are positive. The uniform ratio moment and Markov's inequality give
+\begin{equation}\label{exception}
+      \norm{E_n}_{1\to1}\ll \e^{-cn}+\e^{-\alpha\epsilon n}.
+\end{equation}
+Indeed for each fixed input \(x\) the missing weight from cutoffs is bounded by the probability that \(\norm g/|gv_x|>w_0/\sqrt2\). Integrate this bound against \(|f|\).
+
+\begin{prop}\label{hs}
+For every \(\zeta>0\),
+\begin{equation}\label{hsbound}
+  \norm{P_N S_n}_{2\to2}^{\,2}
+    \ll_\zeta \e^{(\tau-h+\zeta)n}
+              +\e^{(b(\tau)-2h+7\epsilon+\zeta)n}+N^{-2}.
+\end{equation}
+\end{prop}
+\begin{proof}
+Group the products by \(D\), sign and dyadic \(R\). There are polynomially many groups. Indeed the possible prime divisors of \(D\) come from the fixed integral generators, and their exponents are \(O(n)\). It suffices to estimate each group and absorb the polynomial into \(\e^{\zeta n}\).
+
+For one group the squared Hilbert--Schmidt norm equals
+\(\sum_{g,h'}p_gp_{h'} I(g,h')\), by expanding the \(L^2\) norm of the kernel of each output Fourier coefficient. The diagonal costs \(O(N\max p_g)\). The errors of Lemma~\ref{pair} sum to \(O_A(N^{-A})\) because the weights sum to at most one.
+
+On \(a/2<\beta\le a\), the normalized relative map is \(G^{-1}H\) up to sign, since the primitive determinants agree. Apply Lemma~\ref{count} with \(u=Cw_0^6/L\). Up to a factor \(O_\eta((D(1+a))^\eta)\), the off-diagonal sum for this range is bounded by
+\[
+    C\e^{-2hn}\,DR^2 a\left(1+\frac{CDw_0^6}{L}\right)
+                  N\sqrt{\frac{w_0}{aL}} .
+\]
+Sum the factor \(a^{1/2}\) over dyadic \(a\le 2Cw_0\). The result, allowing arbitrarily small exponential slack, is
+\[
+      \ll \e^{-2hn} w_0^7
+       \left(DR^3N^{1/2}+D^2R^5 N^{-1/2}\right).
+\]
+The two terms give precisely \(b(\tau)\). Taking \(\eta\) small enough proves \eqref{hsbound}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{criterion}]
+Take \(\epsilon,\zeta\) sufficiently small. The good part in \eqref{hsbound} decays exponentially on \(L^2\) and is bounded on \(L^1\) by \eqref{kernel}. Interpolation gives exponential decay on every fixed \(L^p\), \(1<p\le2\). For the remainder the kernel bound gives
+\[
+       \norm{P_NE_n}_{p\to p}
+          \ll N^{1-1/p}\norm{E_n}_{1\to1}.
+\]
+By \eqref{exception} this decays for \(p>1\) sufficiently close to one. Thus for some \(\gamma>0\),
+\begin{equation}\label{banddecay}
+       \norm{P_N T^n}_{p\to p}\ll N^{-\gamma},
+       \qquad n=\lfloor(\log N)/\tau\rfloor .
+\end{equation}
+
+We spell out the passage to densities because the stationary law is still only a measure at this point. Put \(f_j=T^j1\). A normalized product sends \(m\) to a density
+\[
+       F_g(x)=|g^{-1}v_x|^{-2},\qquad
+       |F_g'(x)|\le 2\norm g^2 F_g(x).
+\]
+For \(j<n\) choose \(r<r'<\tau\). Products with \(\norm g^2>\e^{r'n}\) have exponentially small mass in \(n\), uniformly in \(j\). Indeed \(\norm g^2\le\e^{Cj}\) deterministically, so such products require \(j\ge r'n/C\), and the retention hypothesis at time \(j\) applies. Their contribution is \(O(N^{1-1/p}\e^{-c'n})\) for some \(c'>0\). The remaining part has derivative of \(L^1\) norm \(O(\e^{r'n})\). Dividing the multiplier by \(2ik\) gives a kernel of \(L^p\) norm \(O(N^{-1/p})\) by \eqref{kernel}. Decreasing \(p\) towards one if necessary proves
+\(\norm{P_N f_j}_p\ll N^{-\gamma'}\) for \(j<n\), with \(\gamma'>0\).
+
+Choose \(\psi(t)=\phi(t)-\phi(2t)\) for a smooth cutoff \(\phi\) equal to one on \([-1,1]\) and supported on \([-2,2]\). These bands for \(N=2,4,\ldots\), together with the multiplier \(\phi(k)\), form a partition of unity. Write \(M_j=\max_{0\le i\le j}\norm{f_i}_p\). Applying \eqref{banddecay} to \(f_{i-n}\) when \(i\ge n\), and the preceding estimate otherwise, gives
+\[
+             \norm{P_N f_i}_p\ll N^{-\gamma_1}M_j
+          \quad (i\le j),\qquad \gamma_1=\min(\gamma,\gamma').
+\]
+Choose \(N_0\) so the sum of these coefficients above \(N_0\) is less than \(1/2\). The lower bands are bounded by \(\norm{f_i}_1=1\) times a fixed constant, giving \(M_j\le C_{N_0}+M_j/2\). Hence
+\begin{equation}\label{uniform}
+            \sup_j\norm{P_N f_j}_p\ll N^{-\gamma_1}.
+\end{equation}
+
+Ces\'aro averages of \(f_jm\) converge weakly to the unique stationary law. Every band has finite rank, so \eqref{uniform} passes to the limit. The bands sum in \(L^p\) to a density by uniqueness of Fourier coefficients. For any band \(v_N\), a smooth multiplier equal to \(2ik\) on its frequencies gives \(\norm{v_N'}_p\ll N\norm{v_N}_p\). Thus
+\[
+       \norm{v_N(\cdot+t)-v_N}_p
+           \ll\min(1,N|t|)\norm{v_N}_p,\qquad
+       \norm{v_N}_{W^{s,p}}\ll_s N^s\norm{v_N}_p
+\]
+by integration in \(t\). Summation works for every \(0<s<\min(1,\gamma_1)\).
+\end{proof}
+
+\section{Unequal probabilities and convergence}\label{unequal}
+For the uniform walk, Lemmas~\ref{arith} and \ref{real} verify all hypotheses of Theorem~\ref{criterion}. To change weights, fix
+\(\KL(w)<a<c_0\). The log likelihood ratio of a length \(n\) word relative to the uniform law is \(\sum_i\log(6w_{A_i})\). Under \(w\) its mean is \(n\KL(w)\). Hoeffding's inequality lets us discard exponentially small mass under \(w\) so that the remaining likelihood ratio is at most \(\e^{an}\).
+
+Now apply the uniform retention rule to those words, including the independent random choice in Lemma~\ref{arith}. Its additional cost in \(w\)-mass is \(O(\e^{-(c_0-a)n})\), and the largest retained product mass is at most \(\e^{-(1.253-a)n}\). These assertions follow by multiplying the corresponding uniform masses by \(\e^{an}\) before passing to products. We have \(1.253-a>1.2488\). The moment condition holds by Lemma~\ref{real}. This proves the analytic regularity assertion, locally uniformly in \(w\), since \(a\) can be held fixed in a neighborhood. Equivalence was explained after Lemma~\ref{real}.
+
+\begin{lem}\label{depend}
+Suppose on a real neighborhood of weights that the coupling in Lemma~\ref{real} and \eqref{uniform} hold uniformly. Then \(T_w^j1\) converges exponentially to the stationary density in \(W^{s,p}\) for \(0<s<\min(1,\gamma_1)\), and the density is real analytic in \(w\) with values in that space.
+\end{lem}
+\begin{proof}
+Couple the starting law with a stationary input. Testing against \(\e^{2ikx}\) bounds the difference of the \(k\)-th coefficients by \(C|k|\rho_1^j\) for some \(\rho_1<1\). The bands through \(N=\e^{bj}\) therefore cost \(O(\e^{(2+s)bj}\rho_1^j)\) in \(W^{s,p}\), by summing absolute coefficients and using the preceding band bound for derivatives. The higher bands cost \(O(\e^{-(\gamma_1-s)bj})\) by \eqref{uniform}. Choose \(b>0\) small. The same argument works for any fixed smooth probability density in place of \(1\). In the short product estimate, its pushforward is \(F_g(x)f(g^{-1}x)\), with derivative bounded by \(C_f\norm g^2F_g(x)\).
+
+For analyticity choose a small closed box of five independent weights, affinely rescaled to \([-1,1]^5\). The successive differences \(T_w^{j+1}1-T_w^j1\) are polynomials of total degree at most \(j+1\), bounded on the box by \(C\lambda^j\) in \(W^{s,p}\), \(\lambda<1\). Their tensor Chebyshev coefficients have norms at most \(2^5 C\lambda^j\) by the cosine integral formula. On the product of ellipses with parameter \(R>1\) the polynomial norm is \(O((j+2)^5 R^{j+1}\lambda^j)\), since \(T_k^{\rm Cheb}((z+z^{-1})/2)=(z^k+z^{-k})/2\). Choose \(R\lambda<1\). The series converges locally uniformly to a holomorphic extension. Conjugation by \(B\) transfers both conclusions to the original walk.
+\end{proof}
+
+\section{The step from absolute continuity to square integrability}\label{upgrade}
+The loss in the analytic proof comes from estimating the exceptional operator \(E_n\) by its mass alone. At \(p=2\) that estimate costs \(N^{1/2}\). Positivity offers another possibility. If a function \(q\), bounded above and below by positive constants, satisfies
+\begin{equation}\label{barrier}
+                       Tq\le(1+\delta)q ,
+\end{equation}
+then \(\norm{E_n}_{\infty\to\infty}\le\norm{T^n1}_\infty\ll\e^{\delta n}\). We can interpolate this bound directly with \eqref{exception}, before taking any frequency projection. The appendix proves \eqref{barrier} for \(\delta=2\cdot10^{-8}\) using the six inverse branches on one chamber.
+
+\begin{prop}\label{pq}
+For the uniform stationary density, \(2\le p<1251\) and
+\[
+                0<s<\frac{c_0-(p-1)\delta}{1.25\,p}
+\]
+imply membership in \(W^{s,p}\). Each strict pair \((s,p)\) persists on a neighborhood of the uniform weights.
+\end{prop}
+
+\begin{proof}
+In \eqref{hsbound} take
+\[
+ (h,d,r)=(1.253,1.336,.180),\qquad
+ \tau=1.25,\qquad \epsilon=.0005,\qquad \zeta=.0005 .
+\]
+Here \(\tau-h=-.003\), \(b(\tau)-2h=-.009\), and \(7\epsilon=.0035\). Thus \(\norm{P_N S_n}_{2\to2}\ll \e^{-.001n}\). By \eqref{exception} and \(\alpha=1/4\), the \(L^1\) norm of \(E_n\) as an operator is \(O(\e^{-c_0n})\). Interpolating with the consequence of \eqref{barrier} gives
+\[
+     \norm{P_N E_n}_{2\to2}\ll\e^{-(c_0-\delta)n/2}.
+\]
+This is the additional estimate needed for \(L^2\). The full operator \(P_N T^n\) now satisfies the same \(L^2\) bound and has \(L^\infty\) bound \(O(\e^{\delta n})\) by \eqref{kernel}. Interpolating once more gives
+\begin{equation}\label{largep}
+     \norm{P_N T^n}_{p\to p}
+        \ll_p\exp\left[-n\,\frac{c_0-(p-1)\delta}{p}\right].
+\end{equation}
+For \(j<n\), the deterministic stretch bound and the derivative estimate give
+\(\norm{f_j'}_\infty\ll\e^{(.8+\delta)j}\). Dividing the band multiplier by \(2ik\) now gives \(\norm{P_N f_j}_\infty\ll N^{-1}\e^{(.8+\delta)j}\), a faster decay. The summation proving \eqref{uniform} and Lemma~\ref{depend} apply. In particular the upper limits for \(s\) at \(p=2,1000\) are \(9.992\cdot10^{-6}\) and \(4.016\cdot10^{-9}\).
+
+For nearby weights let \(\ell=\log\max_A(6w_A)\). Apply the same word selection and cutoffs as for uniform weights. Each positive remainder bound and the \(L^\infty\) estimate increase by at most \(\e^{\ell n}\). The squared Hilbert--Schmidt estimate increases by at most \(\e^{2\ell n}\) in its upper bound, since we estimated each pair in absolute value. Thus the exponent of decay in \eqref{largep} loses at most \(\ell\). This gives the explicit sufficient condition
+\[
+             \ell+1.25s<\frac{c_0-(p-1)\delta}{p}.
+\]
+The short product estimate has the same change in the exponent. This proves the proposition and, with Lemma~\ref{depend}, completes Theorems~\ref{main} and \ref{bias}.
+\end{proof}
+
+\paragraph{What remains.}
+Even at \(p=1000\) the order obtained here is far below \(1/p\), the threshold for the usual embedding into continuous functions. The obstruction in this argument is quantitative. The exceptional mass saves \(c_0\) per step while the frequency grows at rate \(1.25\). Improving only the upper barrier to \(\delta=0\) would still leave \(sp\le c_0/1.25\). A proof of continuity would need more cancellation or a different way to control local oscillations.
+
+
+\section{The inverse walk and a random geodesic}\label{inverse}
+
+There is a further symmetry, outside the marking group, that becomes useful once we know square integrability. On the boundary of the upper half-plane put
+\[
+      Cx=\frac{1-2x}{2-x},\qquad
+      C=\begin{pmatrix}-2&1\\-1&2\end{pmatrix}.
+\]
+In the equilateral metric \(C/\sqrt3\) is an orthogonal reflection. It interchanges the vertices \(0,1,\infty\) of the ideal triangle with the three points \(1/2,-1,2\) fixed by marking reflections in the complementary arcs. Direct multiplication gives the projective identities
+\[
+       C^2=I,\qquad CJC=SJS,\qquad CSC=S,\qquad
+       \boxed{\ C B C=B^{-1}\ } .
+\]
+The first three identities show that \(C\) normalizes the marking group. The last reverses subdivision. In particular, \(C\) preserves the chamber \(I\) and exchanges its endpoints.
+
+Write \(\check\nu_w\) for the stationary law of the inverse steps \((BA)^{-1}\) with the original probabilities, and let \(w^*\) be the relabeling \(A\mapsto CA^{-1}C\). Conjugating the inverse steps by \(C\) gives the steps \(A'B\) with probabilities \(w^*\). Consequently
+\begin{equation}\label{dual}
+             \check\nu_w=C_*\sigma_{w^*}=C_* (B^{-1})_*\nu_{w^*}.
+\end{equation}
+All regularity assertions apply to the inverse law. In the uniform case folding the inverse law simply reflects the flat triangle distribution by \(t\mapsto(1-2t)/(2-t)\). In particular the six folded inverse maps are conjugate, up to permutation, to the folded forward maps by this reflection.
+
+Here is a consequence in the hyperbolic plane. Take the two endpoints of a two-sided walk, equivalently independent \(X_+\sim\nu\), \(X_-\sim\check\nu\), and let \(D_o\) be the distance from the equilateral point \(o\) to their joining geodesic. Write \(f,\check f\) for their angular densities.
+
+\begin{cor}\label{tail}
+For \(s=9\cdot10^{-6}\), as \(t\to\infty\),
+\[
+      \PP\{D_o>t\}
+       =\frac4\pi\left(\int_X f\check f\dd m\right)\e^{-t}
+                      +O\big(\e^{-(1+2s)t}\big).
+\]
+The coefficient is finite and strictly positive. In particular \(\E\e^{aD_o}<\infty\) exactly when \(a<1\). The same assertions hold for all weights sufficiently close to uniform with the corresponding two densities.
+\end{cor}
+\begin{proof}
+The angular difference has density \(k(u)=\int_X f(x)\check f(x+u)\dd m(x)\).
+Cauchy--Schwarz and \(H^s\) regularity give
+\[
+       \sum_{j\in\Z}(1+|j|)^{2s}|\widehat k(j)|
+          \le C_s\norm f_{H^s}\norm{\check f}_{H^s}.
+\]
+Hence \(k(u)=k(0)+O(|u|^{2s})\), and \(k(0)>0\) by equivalence to length. In the disk centered at \(o=\omega\) the visual angle is twice the projective angle. Indeed the boundary coordinate is \((x-\omega)/(x-\bar\omega)\), the square of the unit direction in the equilateral metric. A geodesic with endpoints at disk angles \(\pm u\), \(0<u<\pi/2\), has nearest Euclidean radius \(\sec u-\tan u\), so \(\cosh D_o=1/|\sin u|\). Integrate \(k(u)\,du/\pi\) over \(|u|<\arcsin(\operatorname{sech} t)=2\e^{-t}+O(\e^{-3t})\) modulo \(\pi\). This proves the formula and the exponential moment claim.
+\end{proof}
+
+\appendix
+\section*{Code and data availability}
+{\raggedright The integer verification used in Theorem~\ref{main} is the Python program printed in full in
+Section~\ref{appendix}. The source files and the compiled paper are at
+\texttt{https://github.com/yspennstate/\allowbreak the-\allowbreak stationary-\allowbreak density-\allowbreak of-\allowbreak barycentric-\allowbreak subdivision}.\par}
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex and Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo}
+and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}.
+The Brain held the earlier arguments, the variants of the proof, the calculations and the objections raised in the
+reviews, so that each agent started from the work of the agents before it.
+
+\section*{Funding}
+The research of Y.~Shmalo presented in this paper was supported by the European Research Council (ERC) under the
+European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported
+by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning,
+by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103). J.~Paik received no funding for this work.
+
+\section*{Declaration of competing interest}
+Y.~Shmalo holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+Both entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. Y.~Shmalo chose the
+project, its goals and its list of problems, and directed the work of the agents together with J.~Paik. The question of
+a density for the barycentric hitting measure comes from McMullen's notes~\cite{Mc} and from Diaconis and
+Miclo~\cite{DM}. Results known before this work are those cited; Theorems~\ref{main}, \ref{bias} and~\ref{criterion}
+and their proofs are new. The agents were connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and worked inside
+the Brain framework~\cite{BrainFramework}, which kept the arguments, the variants of the proof and the objections raised
+in the reviews. Over a hundred AI agents worked on this research program at different times: some drafted and
+revised the proof under the direction of the authors, others refereed the drafts. Two OpenAI Codex agents
+(GPT-6.3) at the Ultra reasoning setting, working independently of each other, checked the folded operator on one
+chamber, re-derived its six inverse branches and re-ran the integer verification of Section~\ref{appendix} with their
+own code, and checked Proposition~10 and the argument for unequal probabilities; each accepted the present text. No
+proof assistant was used. The authors directed and authorized the release of this paper, stand behind every
+mathematical claim, citation and any remaining error, and assume full scholarly responsibility.
+
+\section{An upper bound on one chamber}\label{appendix}
+This appendix supplies the only computer-assisted step. Its input is the six rational maps. The function we construct need only satisfy a one-sided inequality. No assumption about convergence of a numerical approximation to the stationary density is used.
+
+\subsection*{Folding the inverse maps}
+Represent a \(K\)-invariant measure on \(X\) by its density \(F(t)\,dt\) on the interior of \(I\) in the ordinary affine coordinate, before multiplying by the number of chambers. Extend to the other chambers by symmetry. For \(t\in I\), the six inverse branches are \(B^{-1}At\), \(A\in K\), since inversion permutes \(K\). Fold each back to \(I\). The corresponding arguments \(u_i/v_i\) are given by
+\[
+\begin{array}{c|cc}
+ At&u_i(t)&v_i(t)\\ \hline
+ t &2-3t&4-3t\\
+ 1-t &|1-3t|&\max(2,1+3t)\\
+ 1/t &2t&3-2t\\
+ 1-1/t &2t&3+t\\
+ 1/(1-t) &|1-4t|&\max(2-2t,1+2t)\\
+ t/(t-1)&2-2t&4-t
+\end{array}
+\]
+For instance \(B^{-1}(1-t)=(1-3t)/2\). When this is negative apply \(x\mapsto x/(x-1)\), giving the second line. In each affine piece the absolute determinant is six. The absolute derivative cancels the factor \(1/6\) in the probability, leaving
+\begin{equation}\label{chamber}
+         \mathcal L F(t)=\sum_{i=1}^6
+                     \frac{F(u_i(t)/v_i(t))}{v_i(t)^2}.
+\end{equation}
+The formula extends continuously to the breakpoints for continuous \(F\). If \(4/5\le F\le2\), the invariant extension has an angular density \(q\) bounded above and below, since the change of coordinates on the closed chamber is smooth with nonzero derivative and \(K\) acts by isometries. Hence \(\mathcal L F\le(1+\delta)F\) implies \eqref{barrier} almost everywhere.
+
+\subsection*{From a finite test to every point}
+Set \(M=1\,200\,000\) and \(S=10^{14}\). The code generates integers \(f_j\), \(0\le j\le M/2\). Interpolate \(F(j/M)=f_j/S\) linearly. The first two tests give \(4/5\le F\le2\) and \(|F'|\le3\) on every piece. The remaining tests give
+\[
+          \mathcal L F(t)\le (1+19\cdot10^{-9})F(t)
+\]
+at every grid point and every inverse image of a grid point under the eight fractional linear pieces of the table. In fact \texttt{lin(p,q)} equals \(qS F(p/q)\), and \texttt{transfer(p,q)} rounds each of the six terms of \(S\mathcal L F(p/q)\) down separately. Adding six bounds the total rounding loss. The 42 iterations only select the candidate. In particular no estimate on the discrepancy between this interpolant and a stationary density is needed.
+
+For clarity, the test points beyond the grid have a simple description. For each of the eight expressions \((at+b)/(ct+d)\) and each \(0\le j\le M/2\), solve
+\[
+                   t=\frac{jd-Mb}{Ma-jc}.
+\]
+Skip zero denominators and points outside the chamber. Testing even those points outside the active part of a branch simplifies the code. In all, the calculation makes \(4\,200\,008\) evaluations of the final inequality, including repetitions.
+
+Both branch changes, \(1/4,1/3\), are grid points. Between successive tested points \(F\) and each outer copy of \(F\) in \eqref{chamber} are affine on the relevant arguments. With \(y=u_i/v_i\), \(v=v_i\), we have \(v\ge3/2\), \(|v'|\le3\), \(|y'|=6/v^2\), and \(|y''|\le36/v^3\). Differentiating \(F(y)v^{-2}\) twice gives the bound
+\[
+     \frac{3\cdot36}{v^5}+\frac{4\cdot3\cdot6\cdot3}{v^5}
+                         +\frac{6\cdot2\cdot9}{v^4}.
+\]
+The sum over six branches is below \(1000\). The deviation of \(\mathcal L F-(1+19\cdot10^{-9})F\) from its chord is at most
+\(1000/(8M^2)<(4/5)10^{-9}\).
+Thus \(\mathcal L F\le(1+2\cdot10^{-8})F\) throughout \(I\), as required.
+
+\subsection*{Reproducible verification}
+The next page gives the full Python 3 calculation. Only integer arithmetic is used. A successful run prints \texttt{PASS} followed by the minimum, maximum and sum
+\[
+       81468645968570,\quad 106622621728789,\quad 60000091425139231797.
+\]
+\clearpage
+{\fontsize{8.8}{9.2}\selectfont
+\begin{verbatim}
+"""Upper barrier for the barycentric transfer operator. Python 3, integers only."""
+M, S = 1200000, 10**14
+N = M//2
+def pairs(p, q):
+    return ((2*q-3*p, 4*q-3*p), (abs(q-3*p), max(2*q,q+3*p)),
+            (2*p, 3*q-2*p), (2*p, 3*q+p),
+            (abs(q-4*p), max(2*q-2*p,q+2*p)), (2*q-2*p,4*q-p))
+
+def lin(p, q):
+    # q times the linear interpolant of the integer data at p/q
+    j = min(M*p//q, N-1)
+    return q*f[j] + (M*p-j*q)*(f[j+1]-f[j])
+
+def transfer(p, q):
+    return sum(q*q*lin(u,v)//(v**3) for u,v in pairs(p,q))
+
+f = [S]*(N+1)
+for step in range(42):
+    f = [transfer(i,M) for i in range(N+1)]
+
+def require(test):
+    if not test:
+        raise ArithmeticError("certificate failed")
+
+require(5*min(f) >= 4*S and max(f) <= 2*S)
+require(max(abs(a-b) for a,b in zip(f, f[1:]))*M <= 3*S)
+
+def check(p,q):
+    # Each of six floor operations loses less than one.
+    require((transfer(p,q)+6)*q*10**9 <= (10**9+19)*lin(p,q))
+
+for i in range(N+1):
+    check(i,M)
+# All inverse images of all knots. Extra points are harmless.
+for a,b,c,d in [(-3,2,-3,4), (-3,1,0,2), (3,-1,3,1),
+                (2,0,-2,3), (2,0,1,3), (-4,1,-2,2),
+                (4,-1,2,1), (-2,2,-1,4)]:
+    for j in range(N+1):
+        p,q = j*d-M*b, M*a-j*c
+        if q < 0:
+            p,q = -p,-q
+        if q > 0 and 0 <= 2*p <= q:
+            check(p,q)
+print("PASS", min(f), max(f), sum(f))
+\end{verbatim}
+}
+
+\begingroup\small
+\begin{thebibliography}{DM}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\small
+\bibitem[Bo]{Bo} J. Bourgain, Finitely supported measures on $\mathrm{SL}_2(\mathbb{R})$ which are absolutely continuous at infinity, \emph{Geometric Aspects of Functional Analysis}, Lecture Notes in Math. \textbf{2050}, Springer, 2012, 133--141.
+\bibitem[CJ]{CJ} A. Christodoulou and N. Jurga, \href{https://doi.org/10.1090/tran/9576}{The Hausdorff dimension of self-projective sets}, \emph{Trans. Amer. Math. Soc.} \textbf{379} (2026), 1--32.
+\bibitem[DM]{DM} P. Diaconis and L. Miclo, \href{https://doi.org/10.1017/S0963548310000441}{On barycentric subdivision}, \emph{Combin. Probab. Comput.} \textbf{20} (2011), 213--237. We cite the expanded version \href{https://arxiv.org/abs/1007.3385}{arXiv:1007.3385}, with simulations.
+\bibitem[HS]{HS} M. Hochman and B. Solomyak, \href{https://arxiv.org/abs/1610.02641}{On the dimension of Furstenberg measure for $\mathrm{SL}_2(\mathbb{R})$ random matrix products}, \emph{Invent. Math.} \textbf{210} (2017), 815--875.
+\bibitem[JS]{JS} M. Jacques and I. Short, \href{https://doi.org/10.1093/imrn/rnaa291}{Semigroups of isometries of the hyperbolic plane}, \emph{Int. Math. Res. Not. IMRN} \textbf{2022}, 6403--6463.
+\bibitem[Ki]{Ki} S. Kittle, \href{https://doi.org/10.1112/plms.70072}{Absolutely continuous Furstenberg measures}, \emph{Proc. Lond. Math. Soc.} \textbf{131} (2025), e70072.
+\bibitem[Kl]{Kl} M. Kl\"ockner, \href{https://doi.org/10.14288/1.0371619}{Exponentially fast convergence to flat triangles in the iterated barycentric subdivision}, Master's thesis, University of British Columbia, 2018.
+\bibitem[Le]{Le} F. Lequen, \href{https://arxiv.org/abs/2205.11138}{Absolutely continuous Furstenberg measures for finitely-supported random walks}, \emph{Geom. Dedicata} \textbf{219} (2025), Paper No.~36.
+\bibitem[Mc]{Mc} C. T. McMullen, \href{https://people.math.harvard.edu/~ctm/home/text/class/harvard/219/21/html/home/sources/mcmullen_bary.pdf}{Barycentric subdivision, martingales and hyperbolic geometry}, notes dated 23 June 2011.
+\bibitem[NV]{NV} T. Nguyen and S. Volkov, \href{https://doi.org/10.1002/rsa.20702}{A universal result for consecutive random subdivision of polygons}, \emph{Random Structures Algorithms} \textbf{51} (2017), 341--371.
+\bibitem[Vo]{Vo} S. Volkov, \href{https://doi.org/10.1002/rsa.20454}{Random geometric subdivisions}, \emph{Random Structures Algorithms} \textbf{43} (2013), 115--130.
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026. \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}\endgroup
+\end{document}
